@@ -80,7 +80,13 @@ if (is_dir($dataDir)) {
     <body>
         <?php require_once dirname(dirname(__DIR__)) . "/PHP/include_header.php"; ?>
         <div id="page-wrapper">
-            <main class="center-text">
+            <nav id="left-nav">
+                <ul>
+                    <li><a href="../SSP08_03_1/index.php">Control Structures</a></li>
+                    <li><a href="../SSP08_16_1/index.php">File I/O</a></li>
+                </ul>
+            </nav>
+            <main class="with-left-nav center-text">
                 <?php require_once dirname(dirname(__DIR__)) . "/PHP/include_topNav.php"; ?>
                 <h1>File Log Demo</h1> 
                 <?php if ($message) : ?> 

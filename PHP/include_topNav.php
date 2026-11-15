@@ -13,8 +13,8 @@ $navBase = isset($navBase) ? $navBase : '../';
     <a href="<?= $navBase ?>SSP05/SSP05.html">SSP05</a>
     <a href="<?= $navBase ?>SSP06/index.html">SSP06</a>
     <a href="<?= $navBase ?>SSP07/index.html">SSP07</a>
-    <a href="<?= $navBase ?>SSP08/SSP08.php">SSP08</a>
-    <a href="<?= $navBase ?>SSP09/SSP09.php">SSP09</a>
+    <a href="<?= $navBase ?>SSP08/index.html">SSP08</a>
+    <a href="<?= $navBase ?>SSP09/index.html">SSP09</a>
     <a href="<?= $navBase ?>SSP10/SSP10.php">SSP10</a>
     <a href="<?= $navBase ?>SSP11/SSP11.php">SSP11</a>
     <a href="<?= $navBase ?>SSP12/SSP12.php">SSP12</a>

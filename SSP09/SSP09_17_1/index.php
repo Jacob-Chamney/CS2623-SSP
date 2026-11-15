@@ -68,7 +68,12 @@ $daysUntilXmas = (new DateTime('now', $tz))->diff(new DateTime('December 25', $t
     <body>
         <?php require_once dirname(dirname(__DIR__)) . "/PHP/include_header.php"; ?>
         <div id="page-wrapper">
-            <main class="center-text">
+            <nav id="left-nav">
+                <ul>
+                    <li><a href="../SSP09_17_1/index.php">Strings, Numbers &amp; Dates</a></li>
+                </ul>
+            </nav>
+            <main class="with-left-nav center-text">
                 <?php require_once dirname(dirname(__DIR__)) . "/PHP/include_topNav.php"; ?>
                 <h1>String, Number &amp; Date Functions</h1> 
                 <form method="post"> 
