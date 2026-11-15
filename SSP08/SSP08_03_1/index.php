@@ -62,7 +62,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $start > $end) {
                             value="<?= (int) $repeat ?>">
                     </label>
                     <button type="submit">Run</button> 
-                </form> 
+                </form>
+
+                <?php if ($rangeError !== '') : ?>
+                <div class="error"><?= htmlspecialchars($rangeError, ENT_QUOTES, 'UTF-8') ?></div>
+                <?php endif; ?>
                 <?php if ($_SERVER['REQUEST_METHOD'] === 'POST' && $rangeError === '') : ?> 
                 <h2>FizzBuzz (for loop, <?= (int)$start ?>–<?= (int)$end ?>)</h2> 
                 <ul> 
@@ -119,6 +123,3 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $start > $end) {
         <?php require_once dirname(dirname(__DIR__)) . "/PHP/include_footer.php"; ?>
     </body>
 </html> 
-<?php if ($rangeError !== '') : ?>
-<div class="error"><?= htmlspecialchars($rangeError, ENT_QUOTES, 'UTF-8') ?></div>
-<?php endif; ?>
