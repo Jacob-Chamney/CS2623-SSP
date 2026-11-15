@@ -18,6 +18,12 @@ $searchFor = filter_input(INPUT_POST, 'search', FILTER_SANITIZE_SPECIAL_CHARS) ?
 $lower     = strtolower($inputText);
 $upper     = strtoupper($inputText);
 $trimmed   = trim($inputText);
+$vowelsReplaced = str_replace(
+    ['a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U'],
+    '*',
+    $inputText
+);
+$firstTen = substr($inputText, 0, 10);
 $length    = strlen($trimmed);
 $contains  = $searchFor !== '' ? str_contains(
     strtolower($trimmed),
@@ -27,6 +33,9 @@ $startsWith = $searchFor !== '' ? str_starts_with(
     strtolower($trimmed),
     strtolower($searchFor)
 ) : null;
+$endsWith = $searchFor !== ''
+? str_ends_with(strtolower($trimmed), strtolower($searchFor))
+: null;
 
 // ── Number operations ──────────────────────────────────────────
 $formatted   = number_format((float)$inputNum, 2);
@@ -81,11 +90,14 @@ $daysUntilXmas = (new DateTime('now', $tz))->diff(new DateTime('December 25', $t
                     <li>Lowercase: <?= htmlspecialchars($lower, ENT_QUOTES, 'UTF-8') ?></li> 
                     <li>Uppercase: <?= htmlspecialchars($upper, ENT_QUOTES, 'UTF-8') ?></li> 
                     <li>Trimmed length: <?= (int)$length ?> characters</li> 
-                    <?php if ($contains !== null) : ?> 
+                    <?php if ($contains !== null) :?>
+                    <li>Ends with it: <?= $endsWith ? 'Yes' : 'No' ?></li>
                     <li>Contains "<?= htmlspecialchars($searchFor, ENT_QUOTES, 'UTF-8') ?>": <?=
                         $contains ? 'Yes' : 'No' ?></li> 
                     <li>Starts with it: <?= $startsWith ? 'Yes' : 'No' ?></li> 
                     <?php endif; ?> 
+                    <li>Vowels replaced: <?= htmlspecialchars($vowelsReplaced, ENT_QUOTES, 'UTF-8') ?></li>
+                    <li>First 10 characters: <?= htmlspecialchars($firstTen, ENT_QUOTES, 'UTF-8') ?></li>
                 </ul> 
                 <h2>Number Results</h2> 
                 <ul> 
