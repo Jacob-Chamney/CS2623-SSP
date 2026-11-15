@@ -40,6 +40,21 @@ if (file_exists($logFile)) {
     $fileContent = file_get_contents($logFile);
 }
 
+$fileSize = file_exists($logFile) ? filesize($logFile) : 0;
+
+if (isset($_GET['download'])) {
+    if (file_exists($logFile)) {
+        header('Content-Type: text/plain');
+        header('Content-Disposition: attachment; filename="log.txt"');
+        header('Content-Length: ' . filesize($logFile));
+        readfile($logFile);
+        exit;
+    }
+
+    header('Location: ' . basename(__FILE__));
+    exit;
+}
+
 // List files in data directory
 $files = [];
 
@@ -79,7 +94,9 @@ if (is_dir($dataDir)) {
                     <input type="hidden" name="action" value="clear">
                     <button type="submit">Clear Log</button>
                 </form>
+                <p><a href="?download=1">Download Log</a></p>
                 <h2>Log Contents</h2> 
+                <p>Log size: <?= number_format((int) $fileSize) ?> bytes</p>
                 <?php if ($fileContent !== '') : ?> 
                 <pre><?= htmlspecialchars($fileContent, ENT_QUOTES, 'UTF-8') ?></pre> 
                 <?php else : ?> 
