@@ -10,15 +10,24 @@ $navBase = '../../';
 $start = (int)(filter_input(INPUT_POST, 'start', FILTER_VALIDATE_INT) ?? 1);
 $end   = (int)(filter_input(INPUT_POST, 'end', FILTER_VALIDATE_INT) ?? 20);
 $score = (int)(filter_input(INPUT_POST, 'score', FILTER_VALIDATE_INT) ?? -1);
+$word   = filter_input(INPUT_POST, 'word', FILTER_SANITIZE_SPECIAL_CHARS) ?? '';
+$repeat = (int) (filter_input(INPUT_POST, 'repeat', FILTER_VALIDATE_INT) ?? 3);
+$rangeError = '';
 
+if ($repeat < 0) {
+    $repeat = 0;
+}
+if ($repeat > 20) {
+    $repeat = 20;
+}
 if ($start < 1) {
     $start = 1;
 }
 if ($end > 100) {
     $end   = 100;
 }
-if ($end < $start) {
-    $end = $start;
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && $start > $end) {
+    $rangeError = 'Start must be less than or equal to End.';
 }
 ?> 
 <!DOCTYPE html> 
@@ -44,9 +53,17 @@ if ($end < $start) {
                         value="<?= (int)$end ?>"></label> 
                     <label>Score (0-100): <input type="number" name="score" min="0" max="100" 
                         value="<?= ($score >= 0 ? (int)$score : '') ?>"></label> 
+                    <label>Repeat word:
+                        <input type="text" name="word"
+                            value="<?= htmlspecialchars($word, ENT_QUOTES, 'UTF-8') ?>">
+                    </label>
+                    <label>Times (1-20):
+                        <input type="number" name="repeat" min="1" max="20"
+                            value="<?= (int) $repeat ?>">
+                    </label>
                     <button type="submit">Run</button> 
                 </form> 
-                <?php if ($_SERVER['REQUEST_METHOD'] === 'POST') : ?> 
+                <?php if ($_SERVER['REQUEST_METHOD'] === 'POST' && $rangeError === '') : ?> 
                 <h2>FizzBuzz (for loop, <?= (int)$start ?>–<?= (int)$end ?>)</h2> 
                 <ul> 
                     <?php for ($i = $start; $i <= $end; $i++) : ?> 
@@ -85,9 +102,23 @@ if ($end < $start) {
                         <?php $n--;
                     } while ($n >= $start); ?>
                 </ul>
-                <?php endif; ?> 
+                <h2>Repeat Word (while loop)</h2>
+                    <?php if ($word !== '' && $repeat > 0) : ?>
+                <ul>
+                        <?php $r = 0; while ($r < $repeat) : ?>
+                    <li><?= htmlspecialchars($word, ENT_QUOTES, 'UTF-8') ?></li>
+                            <?php $r++;
+                        endwhile; ?>
+                </ul>
+                    <?php else : ?>
+                <p>Enter a word and a repeat count.</p>
+                    <?php endif; ?>
+                <?php endif; ?>
             </main>
         </div>
         <?php require_once dirname(dirname(__DIR__)) . "/PHP/include_footer.php"; ?>
     </body>
 </html> 
+<?php if ($rangeError !== '') : ?>
+<div class="error"><?= htmlspecialchars($rangeError, ENT_QUOTES, 'UTF-8') ?></div>
+<?php endif; ?>
