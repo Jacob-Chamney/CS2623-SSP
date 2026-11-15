@@ -18,6 +18,7 @@ $searchFor = filter_input(INPUT_POST, 'search', FILTER_SANITIZE_SPECIAL_CHARS) ?
 $lower     = strtolower($inputText);
 $upper     = strtoupper($inputText);
 $trimmed   = trim($inputText);
+$wordCount = $trimmed === '' ? 0 : count(explode(' ', $trimmed));
 $vowelsReplaced = str_replace(
     ['a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U'],
     '*',
@@ -40,12 +41,15 @@ $endsWith = $searchFor !== ''
 // ── Number operations ──────────────────────────────────────────
 $formatted   = number_format((float)$inputNum, 2);
 $currency    = '$' . $formatted;
+$paddedAmount = sprintf('%10.2f', (float) $inputNum);
 $randNum     = random_int(1, 100);   // secure; never use rand()
 $rounded     = round((float)$inputNum, 0);
 $ceiling     = (int)ceil((float)$inputNum);
 
 // ── Date operations ────────────────────────────────────────────
 $now         = new DateTime('now', $tz);
+$yearStart = new DateTime($now->format('Y') . '-01-01', $tz);
+$daysSinceNewYear = date_diff($yearStart, $now)->days;
 $formatted_date = $now->format('l, F j, Y');       // e.g. Saturday, October 10,2026
 $formatted_time = $now->format('g:i:s A T');       // e.g. 11:45:30 PM CDT
 $tomorrow    = (new DateTime('tomorrow', $tz))->format('Y-m-d');
@@ -98,6 +102,7 @@ $daysUntilXmas = (new DateTime('now', $tz))->diff(new DateTime('December 25', $t
                     <?php endif; ?> 
                     <li>Vowels replaced: <?= htmlspecialchars($vowelsReplaced, ENT_QUOTES, 'UTF-8') ?></li>
                     <li>First 10 characters: <?= htmlspecialchars($firstTen, ENT_QUOTES, 'UTF-8') ?></li>
+                    <li>Word count: <?= (int) $wordCount ?></li>
                 </ul> 
                 <h2>Number Results</h2> 
                 <ul> 
@@ -105,6 +110,7 @@ $daysUntilXmas = (new DateTime('now', $tz))->diff(new DateTime('December 25', $t
                     <li>Rounded:   <?= number_format((float)$rounded, 0) ?></li> 
                     <li>Ceiling:   <?= (int)$ceiling ?></li> 
                     <li>Random (1-100): <?= (int)$randNum ?></li> 
+                    <li>Padded amount: <pre><?= htmlspecialchars($paddedAmount, ENT_QUOTES, 'UTF-8') ?></pre></li>
                 </ul> 
                 <?php endif; ?> 
                 <h2>Date & Time (US Central / Apollo-safe)</h2> 
@@ -113,6 +119,7 @@ $daysUntilXmas = (new DateTime('now', $tz))->diff(new DateTime('December 25', $t
                     <li>Time:  <?= htmlspecialchars($formatted_time, ENT_QUOTES, 'UTF-8') ?></li> 
                     <li>Tomorrow: <?= htmlspecialchars($tomorrow, ENT_QUOTES, 'UTF-8') ?></li> 
                     <li>Days until Christmas: <?= (int)$daysUntilXmas ?></li> 
+                    <li>Days since January 1: <?= (int) $daysSinceNewYear ?></li>
                 </ul> 
             </main>
         </div>
