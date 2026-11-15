@@ -174,7 +174,6 @@ function validateContact(array $data)
     return $data;
 }
 
-// ── Functions (return values; never echo directly) ─────────────
 function fn_fizzbuzz(int $n): string
 {
     if ($n % 15 === 0) {
@@ -190,7 +189,6 @@ function fn_fizzbuzz(int $n): string
 
 function fn_gradeLabel(int $score): string
 {
-    // MUST use switch — do NOT use match() for this exercise
     switch (true) {
         case $score >= 90:
             return 'A';
@@ -202,5 +200,24 @@ function fn_gradeLabel(int $score): string
             return 'D';
         default:
             return 'F';
+    }
+}
+
+function fn_weekdayName(int $dow): string
+{
+    if ($dow === 0) {
+        return 'Sunday';
+    } elseif ($dow === 1) {
+        return 'Monday';
+    } elseif ($dow === 2) {
+        return 'Tuesday';
+    } elseif ($dow === 3) {
+        return 'Wednesday';
+    } elseif ($dow === 4) {
+        return 'Thursday';
+    } elseif ($dow === 5) {
+        return 'Friday';
+    } else {
+        return 'Saturday';
     }
 }

@@ -47,7 +47,7 @@ if ($end < $start) {
         <h2>Day Names (while loop)</h2> 
         <ul> 
             <?php $d = 0; while ($d <= 6) : ?> 
-            <li><?= htmlspecialchars(fn_dayOfWeek($d), ENT_QUOTES, 'UTF-8') ?></li> 
+            <li><?= htmlspecialchars(fn_weekdayName($d), ENT_QUOTES, 'UTF-8') ?></li> 
                 <?php $d++;
             endwhile; ?> 
         </ul> 
