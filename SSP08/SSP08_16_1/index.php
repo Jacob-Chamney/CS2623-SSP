@@ -21,14 +21,17 @@ $action = filter_input(INPUT_POST, 'action', FILTER_SANITIZE_SPECIAL_CHARS) ?? '
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($action === 'clear') {
         file_put_contents($logFile, '');
+        chmod($logFile, 0644);
         $message = 'Log cleared.';
     } else {
         $entry = filter_input(INPUT_POST, 'entry', FILTER_SANITIZE_SPECIAL_CHARS) ?? '';
         $entry = trim($entry);
 
         if ($entry !== '') {
-            $line = date('Y-m-d H:i:s') . ' — ' . $entry . PHP_EOL;
+            $now  = new DateTime('now', new DateTimeZone('America/Chicago'));
+            $line = $now->format('Y-m-d H:i:s') . ' — ' . $entry . PHP_EOL;
             file_put_contents($logFile, $line, FILE_APPEND | LOCK_EX);
+            chmod($logFile, 0644);
             $message = 'Entry saved.';
         } else {
             $message = 'Entry cannot be empty.';
