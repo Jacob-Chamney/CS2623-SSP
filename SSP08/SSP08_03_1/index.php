@@ -93,7 +93,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $start > $end) {
                 </p> 
                     <?php endif; ?> 
                 <h2>Multiplication Table (do-while)</h2> 
-                <table border="1"> 
+                <table class="data-table"> 
                     <?php $row = 1; do { ?> 
                     <tr>
                         <?php $col = 1; do { ?> 
