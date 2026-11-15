@@ -16,19 +16,25 @@ if (!is_dir($dataDir)) {
 }
 
 // Handle form POST
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $entry = filter_input(INPUT_POST, 'entry', FILTER_SANITIZE_SPECIAL_CHARS) ?? '';
-    $entry = trim($entry);
+$action = filter_input(INPUT_POST, 'action', FILTER_SANITIZE_SPECIAL_CHARS) ?? 'add';
 
-    if ($entry !== '') {
-        $line = date('Y-m-d H:i:s') . ' — ' . $entry . PHP_EOL;
-        file_put_contents($logFile, $line, FILE_APPEND | LOCK_EX);
-        $message = 'Entry saved.';
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if ($action === 'clear') {
+        file_put_contents($logFile, '');
+        $message = 'Log cleared.';
     } else {
-        $message = 'Entry cannot be empty.';
+        $entry = filter_input(INPUT_POST, 'entry', FILTER_SANITIZE_SPECIAL_CHARS) ?? '';
+        $entry = trim($entry);
+
+        if ($entry !== '') {
+            $line = date('Y-m-d H:i:s') . ' — ' . $entry . PHP_EOL;
+            file_put_contents($logFile, $line, FILE_APPEND | LOCK_EX);
+            $message = 'Entry saved.';
+        } else {
+            $message = 'Entry cannot be empty.';
+        }
     }
 }
-
 // Read log file
 if (file_exists($logFile)) {
     $fileContent = file_get_contents($logFile);
@@ -65,9 +71,14 @@ if (is_dir($dataDir)) {
                 <form method="post"> 
                     <label>New log entry: 
                         <input type="text" name="entry" maxlength="200"> 
+                        <input type="hidden" name="action" value="add">
                     </label> 
                     <button type="submit">Save Entry</button> 
-                </form> 
+                </form>
+                <form method="post">
+                    <input type="hidden" name="action" value="clear">
+                    <button type="submit">Clear Log</button>
+                </form>
                 <h2>Log Contents</h2> 
                 <?php if ($fileContent !== '') : ?> 
                 <pre><?= htmlspecialchars($fileContent, ENT_QUOTES, 'UTF-8') ?></pre> 
