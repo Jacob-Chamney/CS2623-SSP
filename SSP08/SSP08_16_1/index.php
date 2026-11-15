@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+//declare(strict_types=1);
 
 include_once dirname(dirname(__DIR__)) . "/PHP/functions.php";
 
@@ -16,7 +16,10 @@ if (!is_dir($dataDir)) {
 }
 
 // Handle form POST
-$action = filter_input(INPUT_POST, 'action', FILTER_SANITIZE_SPECIAL_CHARS) ?? 'add';
+$action = filter_input(INPUT_POST, 'action', FILTER_SANITIZE_SPECIAL_CHARS);
+if ($action === null) {
+    $action = 'add';
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($action === 'clear') {
@@ -24,7 +27,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         chmod($logFile, 0644);
         $message = 'Log cleared.';
     } else {
-        $entry = filter_input(INPUT_POST, 'entry', FILTER_SANITIZE_SPECIAL_CHARS) ?? '';
+        $entry = filter_input(INPUT_POST, 'entry', FILTER_SANITIZE_SPECIAL_CHARS);
+        if ($entry === null) {
+            $entry = '';
+        }
         $entry = trim($entry);
 
         if ($entry !== '') {
@@ -64,7 +70,9 @@ $files = [];
 if (is_dir($dataDir)) {
     $files = array_filter(
         scandir($dataDir),
-        fn($f) => is_file($dataDir . $f)
+        function ($f) use ($dataDir) {
+            return is_file($dataDir . $f);
+        }
     );
 }?> 
 
@@ -90,7 +98,7 @@ if (is_dir($dataDir)) {
                 <?php require_once dirname(dirname(__DIR__)) . "/PHP/include_topNav.php"; ?>
                 <h1>File Log Demo</h1> 
                 <?php if ($message) : ?> 
-                <p><?= htmlspecialchars($message, ENT_QUOTES, 'UTF-8') ?></p> 
+                <p><?php e($message); ?></p> 
                 <?php endif; ?> 
                 <form method="post"> 
                     <label>New log entry: 
@@ -107,14 +115,14 @@ if (is_dir($dataDir)) {
                 <h2>Log Contents</h2> 
                 <p>Log size: <?= number_format((int) $fileSize) ?> bytes</p>
                 <?php if ($fileContent !== '') : ?> 
-                <pre><?= htmlspecialchars($fileContent, ENT_QUOTES, 'UTF-8') ?></pre> 
+                <pre><?php e($fileContent); ?></pre> 
                 <?php else : ?> 
                 <p>No entries yet.</p> 
                 <?php endif; ?> 
                 <h2>Files in /data/</h2> 
                 <ul> 
                     <?php foreach ($files as $f) : ?> 
-                    <li><?= htmlspecialchars(basename($f), ENT_QUOTES, 'UTF-8') ?></li> 
+                    <li><?php e(basename($f)); ?></li> 
                     <?php endforeach; ?> 
                 </ul> 
             </main>

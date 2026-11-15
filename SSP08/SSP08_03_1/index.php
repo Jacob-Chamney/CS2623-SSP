@@ -1,17 +1,41 @@
 <?php
 
-declare(strict_types=1);
+//declare(strict_types=1);
 
 require_once dirname(dirname(__DIR__)) . "/PHP/functions.php";
 
 $navBase = '../../';
 
 // ── POST handling ───────────────────────────────────────────────
-$start = (int)(filter_input(INPUT_POST, 'start', FILTER_VALIDATE_INT) ?? 1);
-$end   = (int)(filter_input(INPUT_POST, 'end', FILTER_VALIDATE_INT) ?? 20);
-$score = (int)(filter_input(INPUT_POST, 'score', FILTER_VALIDATE_INT) ?? -1);
-$word   = filter_input(INPUT_POST, 'word', FILTER_SANITIZE_SPECIAL_CHARS) ?? '';
-$repeat = (int) (filter_input(INPUT_POST, 'repeat', FILTER_VALIDATE_INT) ?? 3);
+$start = filter_input(INPUT_POST, 'start', FILTER_VALIDATE_INT);
+if ($start === null || $start === false) {
+    $start = 1;
+}
+$start = (int) $start;
+
+$end = filter_input(INPUT_POST, 'end', FILTER_VALIDATE_INT);
+if ($end === null || $end === false) {
+    $end = 20;
+}
+$end = (int) $end;
+
+$score = filter_input(INPUT_POST, 'score', FILTER_VALIDATE_INT);
+if ($score === null || $score === false) {
+    $score = -1;
+}
+$score = (int) $score;
+
+$word = filter_input(INPUT_POST, 'word', FILTER_SANITIZE_SPECIAL_CHARS);
+if ($word === null) {
+    $word = '';
+}
+
+$repeat = filter_input(INPUT_POST, 'repeat', FILTER_VALIDATE_INT);
+if ($repeat === null || $repeat === false) {
+    $repeat = 3;
+}
+$repeat = (int) $repeat;
+
 $rangeError = '';
 
 if ($repeat < 0) {
@@ -61,7 +85,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $start > $end) {
                         value="<?= ($score >= 0 ? (int)$score : '') ?>"></label> 
                     <label>Repeat word:
                         <input type="text" name="word"
-                            value="<?= htmlspecialchars($word, ENT_QUOTES, 'UTF-8') ?>">
+                            value="<?php e($word); ?>">
                     </label>
                     <label>Times (1-20):
                         <input type="number" name="repeat" min="1" max="20"
@@ -70,26 +94,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $start > $end) {
                     <button type="submit">Run</button> 
                 </form>
                 <?php if ($rangeError !== '') : ?>
-                <div class="error"><?= htmlspecialchars($rangeError, ENT_QUOTES, 'UTF-8') ?></div>
+                <div class="error"><?php e($rangeError); ?></div>
                 <?php endif; ?>
                 <?php if ($_SERVER['REQUEST_METHOD'] === 'POST' && $rangeError === '') : ?> 
                 <h2>FizzBuzz (for loop, <?= (int)$start ?>–<?= (int)$end ?>)</h2> 
                 <ul> 
                     <?php for ($i = $start; $i <= $end; $i++) : ?> 
-                    <li><?= htmlspecialchars(fn_fizzbuzz($i), ENT_QUOTES, 'UTF-8') ?></li> 
+                    <li><?php e(fn_fizzbuzz($i)); ?></li> 
                     <?php endfor; ?> 
                 </ul> 
                 <h2>Day Names (while loop)</h2> 
                 <ul> 
                     <?php $d = 0; while ($d <= 6) : ?> 
-                    <li><?= htmlspecialchars(fn_weekdayName($d), ENT_QUOTES, 'UTF-8') ?></li> 
+                    <li><?php e(fn_weekdayName($d)); ?></li> 
                         <?php $d++;
                     endwhile; ?> 
                 </ul> 
                 <h2>Grade Lookup (switch)</h2> 
                     <?php if ($score >= 0) : ?> 
                 <p>Score <?= (int)$score ?>: 
-                    Grade <strong><?= htmlspecialchars(fn_gradeLabel($score), ENT_QUOTES, 'UTF-8') ?></strong> 
+                    Grade <strong><?php e(fn_gradeLabel($score)); ?></strong> 
                 </p> 
                     <?php endif; ?> 
                 <h2>Multiplication Table (do-while)</h2> 
@@ -115,7 +139,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $start > $end) {
                     <?php if ($word !== '' && $repeat > 0) : ?>
                 <ul>
                         <?php $r = 0; while ($r < $repeat) : ?>
-                    <li><?= htmlspecialchars($word, ENT_QUOTES, 'UTF-8') ?></li>
+                    <li><?php e($word); ?></li>
                             <?php $r++;
                         endwhile; ?>
                 </ul>

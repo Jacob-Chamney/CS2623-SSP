@@ -1,18 +1,28 @@
 <?php
 
-declare(strict_types=1);
+//declare(strict_types=1);
+
+require_once dirname(dirname(__DIR__)) . "/PHP/functions.php";
 
 $navBase = '../../';
 
 $tz = new DateTimeZone('America/Chicago');  // Apollo UTC fix
 
 // ── POST data ──────────────────────────────────────────────────
-$inputText = filter_input(INPUT_POST, 'text', FILTER_SANITIZE_SPECIAL_CHARS) ??
-    '';
-$inputNum  = filter_input(INPUT_POST, 'amount', FILTER_VALIDATE_FLOAT)         ??
-    0.0;
-$searchFor = filter_input(INPUT_POST, 'search', FILTER_SANITIZE_SPECIAL_CHARS) ??
-    '';
+$inputText = filter_input(INPUT_POST, 'text', FILTER_SANITIZE_SPECIAL_CHARS);
+if ($inputText === null) {
+    $inputText = '';
+}
+
+$inputNum = filter_input(INPUT_POST, 'amount', FILTER_VALIDATE_FLOAT);
+if ($inputNum === null || $inputNum === false) {
+    $inputNum = 0.0;
+}
+
+$searchFor = filter_input(INPUT_POST, 'search', FILTER_SANITIZE_SPECIAL_CHARS);
+if ($searchFor === null) {
+    $searchFor = '';
+}
 
 // ── String operations ──────────────────────────────────────────
 $lower     = strtolower($inputText);
@@ -79,50 +89,49 @@ $daysUntilXmas = (new DateTime('now', $tz))->diff(new DateTime('December 25', $t
                 <form method="post"> 
                     <label>Enter text:<br> 
                         <input type="text" name="text" size="40" 
-                            value="<?= htmlspecialchars($inputText, ENT_QUOTES, 'UTF-8') ?>"> 
+                            value="<?php e($inputText); ?>"> 
                     </label><br> 
                     <label>Search within text: 
                         <input type="text" name="search" size="20" 
-                            value="<?= htmlspecialchars($searchFor, ENT_QUOTES, 'UTF-8') ?>"> 
+                            value="<?php e($searchFor); ?>"> 
                     </label><br> 
                     <label>Dollar amount: 
                         <input type="number" step="0.01" name="amount" 
-                            value="<?= htmlspecialchars((string)$inputNum, ENT_QUOTES, 'UTF-8')
-                            ?>"> 
+                            value="<?php e((string) $inputNum); ?>"> 
                     </label><br> 
                     <button type="submit">Analyze</button> 
                 </form> 
                 <?php if ($_SERVER['REQUEST_METHOD'] === 'POST') : ?> 
                 <h2>String Results</h2> 
                 <ul> 
-                    <li>Original: <?= htmlspecialchars($inputText, ENT_QUOTES, 'UTF-8') ?></li> 
-                    <li>Lowercase: <?= htmlspecialchars($lower, ENT_QUOTES, 'UTF-8') ?></li> 
-                    <li>Uppercase: <?= htmlspecialchars($upper, ENT_QUOTES, 'UTF-8') ?></li> 
+                    <li>Original: <?php e($inputText); ?></li> 
+                    <li>Lowercase: <?php e($lower); ?></li> 
+                    <li>Uppercase: <?php e($upper); ?></li> 
                     <li>Trimmed length: <?= (int)$length ?> characters</li> 
                     <?php if ($contains !== null) :?>
                     <li>Ends with it: <?= $endsWith ? 'Yes' : 'No' ?></li>
-                    <li>Contains "<?= htmlspecialchars($searchFor, ENT_QUOTES, 'UTF-8') ?>": <?=
+                    <li>Contains "<?php e($searchFor); ?>": <?=
                         $contains ? 'Yes' : 'No' ?></li> 
                     <li>Starts with it: <?= $startsWith ? 'Yes' : 'No' ?></li> 
                     <?php endif; ?> 
-                    <li>Vowels replaced: <?= htmlspecialchars($vowelsReplaced, ENT_QUOTES, 'UTF-8') ?></li>
-                    <li>First 10 characters: <?= htmlspecialchars($firstTen, ENT_QUOTES, 'UTF-8') ?></li>
+                    <li>Vowels replaced: <?php e($vowelsReplaced); ?></li>
+                    <li>First 10 characters: <?php e($firstTen); ?></li>
                     <li>Word count: <?= (int) $wordCount ?></li>
                 </ul> 
                 <h2>Number Results</h2> 
                 <ul> 
-                    <li>Formatted: <?= htmlspecialchars($currency, ENT_QUOTES, 'UTF-8') ?></li> 
+                    <li>Formatted: <?php e($currency); ?></li> 
                     <li>Rounded:   <?= number_format((float)$rounded, 0) ?></li> 
                     <li>Ceiling:   <?= (int)$ceiling ?></li> 
                     <li>Random (1-100): <?= (int)$randNum ?></li> 
-                    <li>Padded amount: <pre><?= htmlspecialchars($paddedAmount, ENT_QUOTES, 'UTF-8') ?></pre></li>
+                    <li>Padded amount: <pre><?php e($paddedAmount); ?></pre></li>
                 </ul> 
                 <?php endif; ?> 
                 <h2>Date & Time (US Central / Apollo-safe)</h2> 
                 <ul> 
-                    <li>Today: <?= htmlspecialchars($formatted_date, ENT_QUOTES, 'UTF-8') ?></li> 
-                    <li>Time:  <?= htmlspecialchars($formatted_time, ENT_QUOTES, 'UTF-8') ?></li> 
-                    <li>Tomorrow: <?= htmlspecialchars($tomorrow, ENT_QUOTES, 'UTF-8') ?></li> 
+                    <li>Today: <?php e($formatted_date); ?></li> 
+                    <li>Time:  <?php e($formatted_time); ?></li> 
+                    <li>Tomorrow: <?php e($tomorrow); ?></li> 
                     <li>Days until Christmas: <?= (int)$daysUntilXmas ?></li> 
                     <li>Days since January 1: <?= (int) $daysSinceNewYear ?></li>
                 </ul> 

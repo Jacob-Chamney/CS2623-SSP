@@ -174,7 +174,7 @@ function validateContact(array $data)
     return $data;
 }
 
-function fn_fizzbuzz(int $n): string
+function fn_fizzbuzz($n)
 {
     if ($n % 15 === 0) {
         return 'FizzBuzz';
@@ -187,7 +187,7 @@ function fn_fizzbuzz(int $n): string
     }
 }
 
-function fn_gradeLabel(int $score): string
+function fn_gradeLabel($score)
 {
     switch (true) {
         case $score >= 90:
@@ -203,7 +203,7 @@ function fn_gradeLabel(int $score): string
     }
 }
 
-function fn_weekdayName(int $dow): string
+function fn_weekdayName($dow)
 {
     if ($dow === 0) {
         return 'Sunday';
@@ -219,5 +219,39 @@ function fn_weekdayName(int $dow): string
         return 'Friday';
     } else {
         return 'Saturday';
+    }
+}
+
+// PHP 8 compatibility shims for the Apollo PHP 5.5 server.
+
+if (!function_exists('str_contains')) {
+    function str_contains($haystack, $needle)
+    {
+        return $needle === '' || strpos($haystack, $needle) !== false;
+    }
+}
+
+if (!function_exists('str_starts_with')) {
+    function str_starts_with($haystack, $needle)
+    {
+        return $needle === '' || strpos($haystack, $needle) === 0;
+    }
+}
+
+if (!function_exists('str_ends_with')) {
+    function str_ends_with($haystack, $needle)
+    {
+        if ($needle === '') {
+            return true;
+        }
+
+        return substr($haystack, -strlen($needle)) === $needle;
+    }
+}
+
+if (!function_exists('random_int')) {
+    function random_int($min, $max)
+    {
+        return mt_rand($min, $max);
     }
 }
