@@ -173,3 +173,34 @@ function validateContact(array $data)
     }
     return $data;
 }
+
+// ── Functions (return values; never echo directly) ─────────────
+function fn_fizzbuzz(int $n): string
+{
+    if ($n % 15 === 0) {
+        return 'FizzBuzz';
+    } elseif ($n % 3 === 0) {
+        return 'Fizz';
+    } elseif ($n % 5 === 0) {
+        return 'Buzz';
+    } else {
+        return (string)$n;
+    }
+}
+
+function fn_gradeLabel(int $score): string
+{
+    // MUST use switch — do NOT use match() for this exercise
+    switch (true) {
+        case $score >= 90:
+            return 'A';
+        case $score >= 80:
+            return 'B';
+        case $score >= 70:
+            return 'C';
+        case $score >= 60:
+            return 'D';
+        default:
+            return 'F';
+    }
+}

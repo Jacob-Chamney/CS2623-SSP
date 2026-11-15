@@ -2,55 +2,7 @@
 
 declare(strict_types=1);
 
-// ── Functions (return values; never echo directly) ─────────────
-function fn_fizzbuzz(int $n): string
-{
-    if ($n % 15 === 0) {
-        return 'FizzBuzz';
-    } elseif ($n % 3 === 0) {
-        return 'Fizz';
-    } elseif ($n % 5 === 0) {
-        return 'Buzz';
-    } else {
-        return (string)$n;
-    }
-}
-
-function fn_dayOfWeek(int $dow): string
-{
-    // MUST use if/elseif — do NOT use match() for this exercise
-    if ($dow === 0) {
-        return 'Sunday';
-    } elseif ($dow === 1) {
-        return 'Monday';
-    } elseif ($dow === 2) {
-        return 'Tuesday';
-    } elseif ($dow === 3) {
-        return 'Wednesday';
-    } elseif ($dow === 4) {
-        return 'Thursday';
-    } elseif ($dow === 5) {
-        return 'Friday';
-    } else {
-        return 'Saturday';
-    }
-}
-function fn_gradeLabel(int $score): string
-{
-    // MUST use switch — do NOT use match() for this exercise
-    switch (true) {
-        case $score >= 90:
-            return 'A';
-        case $score >= 80:
-            return 'B';
-        case $score >= 70:
-            return 'C';
-        case $score >= 60:
-            return 'D';
-        default:
-            return 'F';
-    }
-}
+require_once dirname(dirname(__DIR__)) . "/PHP/functions.php";
 
 // ── POST handling ───────────────────────────────────────────────
 $start = (int)(filter_input(INPUT_POST, 'start', FILTER_VALIDATE_INT) ?? 1);
@@ -103,8 +55,7 @@ if ($end < $start) {
         <h2>Grade Lookup (switch)</h2> 
             <?php if ($score >= 0) : ?> 
         <p>Score <?= (int)$score ?>: 
-            Grade <strong><?= htmlspecialchars(fn_gradeLabel($score), ENT_QUOTES, 'UTF-
-                8') ?></strong> 
+            Grade <strong><?= htmlspecialchars(fn_gradeLabel($score), ENT_QUOTES, 'UTF-8') ?></strong> 
         </p> 
             <?php endif; ?> 
 
