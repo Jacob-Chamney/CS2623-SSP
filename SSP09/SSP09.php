@@ -38,34 +38,6 @@ $guess_letter = $_SESSION["guess_letter"] ?? "";
 $game_lastGuess = $_SESSION["game_lastGuess"] ?? "";
 $game_started = $_SESSION["game_started"] ?? "";
 
-// Handle form submission
-if (filter_input(INPUT_SERVER, "REQUEST_METHOD") === "POST") {
-    // Read and sanitize the guessed letter
-    $raw = filter_input(
-        INPUT_POST,
-        "frosty_letter_guess",
-        FILTER_SANITIZE_SPECIAL_CHARS
-    ) ?? "";
-    $guess_letter = strtoupper(trim($raw));
-    // Validate: must be a single alphabetic character
-    if (ctype_alpha($guess_letter) && strlen($guess_letter) === 1) {
-        require_once "functions/functions_SSP09.php";
-        frosty_guessing(
-            $secretWord,
-            $secretWord_hint,
-            $guess_secretWord,
-            $guess_letter,
-            $guess_tracked,
-            $guess_count,
-            $guess_count_wrong,
-            $game_started,
-            $game_lastGuess,
-            $secretWord_len,
-            $secretWord_array,
-            $guess_image
-        );
-    }
-}
 // ── HTML FORM ────────────────────────────────────────────────────
 ?>
 <!DOCTYPE html>
@@ -79,3 +51,35 @@ if (filter_input(INPUT_SERVER, "REQUEST_METHOD") === "POST") {
                 maxlength="1" required autocomplete="off">
             <button type="submit">Guess</button>
         </form>
+        <?php
+        if (filter_input(INPUT_SERVER, "REQUEST_METHOD") === "POST") {
+            $raw = filter_input(
+                INPUT_POST,
+                "frosty_letter_guess",
+                FILTER_SANITIZE_SPECIAL_CHARS
+            ) ?? "";
+            $guess_letter = strtoupper(trim($raw));
+
+            if (ctype_alpha($guess_letter) && strlen($guess_letter) === 1) {
+                require_once "functions/functions_SSP09.php";
+                frosty_guessing(
+                    $secretWord,
+                    $secretWord_hint,
+                    $guess_secretWord,
+                    $guess_letter,
+                    $guess_tracked,
+                    $guess_count,
+                    $guess_count_wrong,
+                    $game_started,
+                    $game_lastGuess,
+                    $secretWord_len,
+                    $secretWord_array,
+                    $guess_image
+                );
+            } else {
+                echo "<p>Enter a single letter.</p>";
+            }
+        }
+        ?>
+    </body>
+</html>
