@@ -1,22 +1,23 @@
 <?php
 
-declare(strict_types=1);
+//declare(strict_types=1);
+
+require_once dirname(dirname(__DIR__)) . "/PHP/functions.php";
 
 function frosty_guessing(
-    string $secretWord,
-    string $secretWord_hint,
-    string $guess_secretWord,
-    string $guess_letter,
-    string $guess_tracked,
-    int $guess_count,
-    int $guess_count_wrong,
-    string $game_started,
-    string $game_lastGuess,
-    int $secretWord_len,
-    array $secretWord_array,
-    int $guess_image
-): void {
-
+    $secretWord,
+    $secretWord_hint,
+    $guess_secretWord,
+    $guess_letter,
+    $guess_tracked,
+    $guess_count,
+    $guess_count_wrong,
+    $game_started,
+    $game_lastGuess,
+    $secretWord_len,
+    $secretWord_array,
+    $guess_image
+) {
     $guess_found = "N";
     $won = false;
     $now = new DateTime("now", new DateTimeZone("America/Chicago"));
@@ -76,52 +77,58 @@ function frosty_guessing(
     );
 
     if ($won) {
-        echo "<p><strong>🎉 You won! The word was: "
-            . htmlspecialchars($secretWord, ENT_QUOTES, "UTF-8")
-            . "</strong></p>";
+        echo "<p><strong>🎉 You won! The word was: ";
+        e($secretWord);
+        echo "</strong></p>";
     }
 }
 
 function frosty_round(
-    string $game_started,
-    string $game_lastGuess,
-    int $secretWord_len,
-    string $secretWord_hint,
-    int $guess_count,
-    int $guess_count_wrong,
-    string $guess_tracked,
-    int $guess_image,
-    string $guess_secretWord
-): void {
-
-    // Right answers = non-underscore characters revealed so far
+    $game_started,
+    $game_lastGuess,
+    $secretWord_len,
+    $secretWord_hint,
+    $guess_count,
+    $guess_count_wrong,
+    $guess_tracked,
+    $guess_image,
+    $guess_secretWord
+) {
     $right_count = strlen(str_replace("_", "", $guess_secretWord));
-    echo "<div class='game-status'>";
-    echo "<p>Game started: " . htmlspecialchars($game_started, ENT_QUOTES, "UTF-8")
-        . "</p>";
-    echo "<p>Last guess: " . htmlspecialchars($game_lastGuess, ENT_QUOTES, "UTF-8") . "</p>";
-    echo "<hr>";
-    echo "<p><strong>Secret word hint:</strong> " .
-        htmlspecialchars($secretWord_hint, ENT_QUOTES, "UTF-8") . "</p>";
-    echo "<p><strong>Secret word length:</strong> " . $secretWord_len . "</p>";
-    echo "<p><strong>Current word:</strong> " . htmlspecialchars(
-        $guess_secretWord,
-        ENT_QUOTES,
-        "UTF-8"
-    ) . "</p>";
-    echo "<p><strong>Total guesses:</strong> " . $guess_count . "</p>";
-    echo "<p><strong>Wrong guesses:</strong> " . $guess_count_wrong . "</p>";
-    echo "<p><strong>Right answers:</strong> " . $right_count . "</p>";
-    echo "<p><strong>Guessed letters:</strong> " . htmlspecialchars(
-        $guess_tracked,
-        ENT_QUOTES,
-        "UTF-8"
-    ) . "</p>";
 
-    // Dynamic Frosty image — $guess_image selects the current image
-    $img = "images/frosty" . $guess_image . ".png";
+    echo "<div class='game-status'>";
+    echo "<p>Game started: ";
+    e($game_started);
+    echo "</p>";
+
+    echo "<p>Last guess: ";
+    e($game_lastGuess);
+    echo "</p>";
+
+    echo "<hr>";
+
+    echo "<p><strong>Secret word hint:</strong> ";
+    e($secretWord_hint);
+    echo "</p>";
+
+    echo "<p><strong>Secret word length:</strong> " . (int) $secretWord_len . "</p>";
+
+    echo "<p><strong>Current word:</strong> ";
+    e($guess_secretWord);
+    echo "</p>";
+
+    echo "<p><strong>Total guesses:</strong> " . (int) $guess_count . "</p>";
+    echo "<p><strong>Wrong guesses:</strong> " . (int) $guess_count_wrong . "</p>";
+    echo "<p><strong>Right answers:</strong> " . (int) $right_count . "</p>";
+
+    echo "<p><strong>Guessed letters:</strong> ";
+    e($guess_tracked);
+    echo "</p>";
+
+    $img = "images/frosty" . (int) $guess_image . ".png";
     echo "<p><strong>Frosty is currently at:</strong></p>";
-    echo "<img src='" . htmlspecialchars($img, ENT_QUOTES, "UTF-8") . "'
-        alt='Frosty stage " . $guess_image . "'>";
+    echo "<img src='";
+    e($img);
+    echo "' alt='Frosty stage " . (int) $guess_image . "'>";
     echo "</div>";
 }
