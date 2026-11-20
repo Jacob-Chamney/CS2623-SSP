@@ -81,6 +81,7 @@ $daysUntilXmas = (new DateTime('now', $tz))->diff(new DateTime('December 25', $t
             <nav id="left-nav">
                 <ul>
                     <li><a href="../SSP09_17_1/index.php">Strings, Numbers &amp; Dates</a></li>
+                    <li><a href="../SSP09.php">Frosty Word Game</a></li>
                 </ul>
             </nav>
             <main class="with-left-nav center-text">

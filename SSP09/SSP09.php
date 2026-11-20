@@ -3,6 +3,9 @@
 declare(strict_types=1);
 
 session_start();
+
+$navBase = '../';
+
 // ── Initialization (only if session not yet started) ─────────────
 if (!isset($_SESSION["secretWord"])) {
     $_SESSION["secretWord"] = "BLIZZARD"; // ≥7 chars, your choice
@@ -42,10 +45,28 @@ $game_started = $_SESSION["game_started"] ?? "";
 ?>
 <!DOCTYPE html>
 <html lang="en">
-    <head><meta charset="UTF-8"><title>Frosty Game</title></head>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>CS2623 SSP09 Frosty Game: Chamney</title>
+        <link rel="stylesheet" href="../CSS/main.css">
+        <link rel="stylesheet" href="../CSS/table.css">
+    </head>
     <body>
-        <h1>Frosty Word Game</h1>
-        <form method="post" action="SSP09.php">
+        <?php require_once dirname(__DIR__) . "/PHP/include_header.php"; ?>
+        <div id="page-wrapper">
+            <nav id="left-nav">
+                <ul>
+                    <li><a href="SSP09.php">Frosty Word Game</a></li>
+                    <li><a href="SSP09_17_1/index.php">Strings, Numbers &amp; Dates</a></li>
+                </ul>
+            </nav>
+
+            <main class="with-left-nav center-text">
+                <?php require_once dirname(__DIR__) . "/PHP/include_topNav.php"; ?>
+
+                <h1>Frosty Word Game</h1>
+                <form method="post" action="SSP09.php">
             <label for="frosty_letter_guess">Guess a letter:</label>
             <input type="text" id="frosty_letter_guess" name="frosty_letter_guess"
                 maxlength="1" required autocomplete="off">
@@ -81,5 +102,8 @@ $game_started = $_SESSION["game_started"] ?? "";
             }
         }
         ?>
+            </main>
+        </div>
+        <?php require_once dirname(__DIR__) . "/PHP/include_footer.php"; ?>
     </body>
 </html>
