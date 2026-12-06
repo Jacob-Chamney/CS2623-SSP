@@ -1,14 +1,13 @@
 <?php
 
-declare(strict_types=1);
+//declare(strict_types=1);
+
+require_once dirname(__DIR__) . "/config.php";
 
 class DatabaseException extends RuntimeException
 {
-    public function __construct(
-        string $message,
-        int $code = 0,
-        ?Throwable $previous = null
-    ) {
+    public function __construct($message, $code = 0, $previous = null)
+    {
         parent::__construct($message, $code, $previous);
     }
 }
@@ -23,9 +22,9 @@ $count = 0;
 try {
     try {
         $pdo = new PDO(
-            "mysql:host=localhost;dbname=testdb;charset=utf8mb4",
-            "dbuser",
-            "dbpassword"
+            "mysql:host=$dbHost;dbname=$dbName;charset=utf8mb4",
+            $dbUser,
+            $dbPass
         );
         $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
@@ -52,8 +51,11 @@ if ($pdo !== null) {
 }
 
 if ($dbMessage === "") {
-    $result = $pdo?->query("SELECT COUNT(*) FROM users");
-    $count = $result?->fetchColumn() ?? 0;
+    $result = $pdo ? $pdo->query("SELECT COUNT(*) FROM users") : false;
+    $count = $result ? $result->fetchColumn() : 0;
+    if ($count === false) {
+        $count = 0;
+    }
 }
 
 $data = "";
@@ -65,7 +67,11 @@ try {
         throw new RuntimeException("Cannot open file");
     }
     $data = fread($handle, 4096);
-} catch (PDOException | RuntimeException $e) {
+} catch (PDOException $e) {
+    error_log("Resource error: " . $e->getMessage());
+    $data = "";
+    $fileError = true;
+} catch (RuntimeException $e) {
     error_log("Resource error: " . $e->getMessage());
     $data = "";
     $fileError = true;

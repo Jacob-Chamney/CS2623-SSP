@@ -1,14 +1,33 @@
 <?php
 
-declare(strict_types=1);
+//declare(strict_types=1);
 
 $navBase = '../../';
 
-$username = filter_input(INPUT_POST, "username", FILTER_SANITIZE_SPECIAL_CHARS) ?? "";
-$email    = filter_input(INPUT_POST, "email", FILTER_SANITIZE_EMAIL) ?? "";
-$phone    = filter_input(INPUT_POST, "phone", FILTER_SANITIZE_SPECIAL_CHARS) ?? "";
-$zip      = filter_input(INPUT_POST, "zip", FILTER_SANITIZE_SPECIAL_CHARS) ?? "";
-$url      = filter_input(INPUT_POST, "url", FILTER_SANITIZE_URL) ?? "";
+$username = filter_input(INPUT_POST, "username", FILTER_SANITIZE_SPECIAL_CHARS);
+if ($username === null) {
+    $username = "";
+}
+
+$email    = filter_input(INPUT_POST, "email", FILTER_SANITIZE_EMAIL);
+if ($email === null) {
+    $email = "";
+}
+
+$phone    = filter_input(INPUT_POST, "phone", FILTER_SANITIZE_SPECIAL_CHARS);
+if ($phone === null) {
+    $phone = "";
+}
+
+$zip      = filter_input(INPUT_POST, "zip", FILTER_SANITIZE_SPECIAL_CHARS);
+if ($zip === null) {
+    $zip = "";
+}
+
+$url      = filter_input(INPUT_POST, "url", FILTER_SANITIZE_URL);
+if ($url === null) {
+    $url = "";
+}
 
 $errors = [];
 
