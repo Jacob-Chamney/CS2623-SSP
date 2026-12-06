@@ -1,10 +1,8 @@
-
-# PHP CS Fixer configuration
-/.php-cs-fixer.cache
-/.php-cs-fixer.php
-/.php-cs-fixer.dist.php
-
 # files
 SSP08/SSP08_16_1/data/log.txt
 # Local tools
 /lazygit
+
+# PHP CS Fixer configuration
+/.php-cs-fixer.cache
+/.php-cs-fixer.php
