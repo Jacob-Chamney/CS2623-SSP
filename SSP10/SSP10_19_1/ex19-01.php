@@ -89,13 +89,12 @@ if ($submitted) {
                     </tr>
                 </table>
                 <?php endif; ?>
-                <form method="post" action="ex19-01.php">
-                    <label>Username (3–20 letters/digits):<input type="text" name="username" maxlength="20" required>
-                    </label><br>
-                    <label>Email: <input type="email" name="email" maxlength="254" required></label><br>
-                    <label>US Phone (555-867-5309): <input type="text" name="phone" maxlength="20" required></label><br>
-                    <label>ZIP (12345 or 12345-6789): <input type="text" name="zip" maxlength="10" required></label><br>
-                    <label>URL: <input type="url" name="url" maxlength="200" required></label><br>
+                <form method="post">
+                    <label>Username (3–20 letters/digits): <input type="text" name="username"></label><br>
+                    <label>Email: <input type="text" name="email"></label><br>
+                    <label>US Phone (555-867-5309): <input type="text" name="phone"></label><br>
+                    <label>ZIP (12345 or 12345-6789): <input type="text" name="zip"></label><br>
+                    <label>URL: <input type="text" name="url"></label><br>
                     <button type="submit">Validate</button>
                 </form>
             </main>
