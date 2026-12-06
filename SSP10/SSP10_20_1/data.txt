@@ -1,0 +1,3 @@
+Server-side programming
+This file was read with fopen and fread.
+Error handling keeps the page alive when something fails.
