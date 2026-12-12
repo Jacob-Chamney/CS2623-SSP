@@ -30,8 +30,6 @@ if (filter_input(INPUT_SERVER, "REQUEST_METHOD") === "POST") {
     } catch (PDOException $e) {
         error_log("Login failed: " . $e->getMessage());
         $errors["login"] = "Invalid credentials";
-    } finally {
-        $stmt = null;
     }
 }
 ?>

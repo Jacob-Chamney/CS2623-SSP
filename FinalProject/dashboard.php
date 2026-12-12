@@ -29,8 +29,7 @@ try {
             FROM tasks
             WHERE user_id = :user_id
               AND (:status_filter = '' OR status = :status_value)
-              AND (:priority_filter = '' OR priority = :priority_value)
-            ORDER BY id";
+              AND (:priority_filter = '' OR priority = :priority_value)";
     $stmt = $pdo->prepare($sql);
     $stmt->execute([
         "user_id" => $_SESSION["user_id"],
@@ -84,9 +83,6 @@ $now = new DateTime("now", new DateTimeZone("America/Chicago"));
         <button type="submit">Filter</button>
     </form>
 
-    <?php if ($dbError === "" && count($tasks) === 0) : ?>
-    <p>No tasks found.</p>
-    <?php elseif ($dbError === "") : ?>
     <table>
         <tr>
             <th>Title</th>
@@ -130,6 +126,5 @@ $now = new DateTime("now", new DateTimeZone("America/Chicago"));
         </tr>
         <?php endforeach; ?>
     </table>
-    <?php endif; ?>
 </main>
 <?php require_once __DIR__ . "/includes/footer.php"; ?>

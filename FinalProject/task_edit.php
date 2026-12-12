@@ -42,7 +42,7 @@ $categoryError = "";
 $stmt = null;
 
 try {
-    $stmt = $pdo->prepare("SELECT id, name FROM categories ORDER BY name");
+    $stmt = $pdo->prepare("SELECT id, name FROM categories");
     $stmt->execute();
     $categories = $stmt->fetchAll();
 } catch (PDOException $e) {
@@ -104,10 +104,7 @@ if (filter_input(INPUT_SERVER, "REQUEST_METHOD") === "POST") {
                 "uid" => $_SESSION["user_id"]
             ]);
 
-            $row_count = $stmt?->rowCount() ?? 0;
-            if ($row_count === 0) {
-                error_log("Task update affected 0 rows for task id " . $task_id);
-            }
+            $count = $stmt?->rowCount() ?? 0;
 
             $saved = true;
         } catch (PDOException | RuntimeException $e) {

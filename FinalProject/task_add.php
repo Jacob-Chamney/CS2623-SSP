@@ -29,7 +29,7 @@ $categoryError = "";
 $stmt = null;
 
 try {
-    $stmt = $pdo->prepare("SELECT id, name FROM categories ORDER BY name");
+    $stmt = $pdo->prepare("SELECT id, name FROM categories");
     $stmt->execute();
     $categories = $stmt->fetchAll();
 } catch (PDOException $e) {

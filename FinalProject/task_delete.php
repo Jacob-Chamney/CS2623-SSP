@@ -56,6 +56,5 @@ if (!$task) {
     <form method="post" action="task_delete.php?id=<?= (int) $task_id ?>">
         <button type="submit">Delete Task</button>
     </form>
-    <p><a href="dashboard.php">Cancel</a></p>
 </main>
 <?php require_once __DIR__ . "/includes/footer.php"; ?>

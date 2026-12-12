@@ -64,8 +64,6 @@ if (filter_input(INPUT_SERVER, "REQUEST_METHOD") === "POST") {
         } catch (PDOException $e) {
             error_log("Registration failed: " . $e->getMessage());
             $errors["general"] = "Registration failed. Please try again.";
-        } finally {
-            $stmt = null;
         }
     }
 }
