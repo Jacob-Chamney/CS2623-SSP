@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+//declare(strict_types=1);
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -8,8 +8,16 @@ if (session_status() === PHP_SESSION_NONE) {
 
 require_once __DIR__ . "/config.php";
 
-$username = filter_input(INPUT_POST, "username", FILTER_SANITIZE_SPECIAL_CHARS) ?? "";
-$password = filter_input(INPUT_POST, "password", FILTER_UNSAFE_RAW) ?? "";
+$username = filter_input(INPUT_POST, "username", FILTER_SANITIZE_SPECIAL_CHARS);
+if ($username === null) {
+    $username = "";
+}
+
+$password = filter_input(INPUT_POST, "password", FILTER_UNSAFE_RAW);
+if ($password === null) {
+    $password = "";
+}
+
 $errors   = [];
 
 if (filter_input(INPUT_SERVER, "REQUEST_METHOD") === "POST") {
@@ -37,10 +45,10 @@ if (filter_input(INPUT_SERVER, "REQUEST_METHOD") === "POST") {
 <main>
     <h1>Login</h1>
     <?php if (isset($errors["login"])) : ?>
-    <p class="error"><?= htmlspecialchars($errors["login"], ENT_QUOTES, 'UTF-8') ?></p>
+    <p class="error"><?php e($errors["login"]); ?></p>
     <?php endif; ?>
     <form method="post">
-        <label>Username: <input type="text" name="username" value="<?= htmlspecialchars($username, ENT_QUOTES, 'UTF-8') ?>"></label>
+        <label>Username: <input type="text" name="username" value="<?php e($username); ?>"></label>
         <label>Password: <input type="password" name="password"></label>
         <button type="submit">Log in</button>
     </form>

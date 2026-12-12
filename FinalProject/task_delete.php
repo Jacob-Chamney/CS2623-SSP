@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+//declare(strict_types=1);
 
 require_once __DIR__ . "/auth_check.php";
 require_once __DIR__ . "/config.php";
@@ -52,7 +52,7 @@ if (!$task) {
 <?php require_once __DIR__ . "/includes/header.php"; ?>
 <main>
     <h1>Delete Task</h1>
-    <p>Are you sure you want to delete <strong><?= htmlspecialchars($task["title"], ENT_QUOTES, 'UTF-8') ?></strong>?</p>
+    <p>Are you sure you want to delete <strong><?php e($task["title"]); ?></strong>?</p>
     <form method="post" action="task_delete.php?id=<?= (int) $task_id ?>">
         <button type="submit">Delete Task</button>
     </form>
