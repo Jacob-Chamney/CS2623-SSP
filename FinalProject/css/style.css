@@ -1,2 +1,193 @@
+/* ============================================================
+   CS2623 Final Project style.css
+   Author: Chamney, Jacob
+   ============================================================
+   COLORS
+   Background:         #F4F6F8 (light gray)
+   Header:             #1B2A6B (navy)
+   Header text:        #FFFFFF (white)
+   Text:               #222222 (near black)
+   Buttons:            #006B7D (teal)
+   Button text:        #FFFFFF (white)
+   Button hover:       #1B2A6B (navy)
+   Field borders:      #CCCCCC (light gray)
+   Table header:       #1B2A6B (navy)
+   Table even rows:    #E8EEF4 (light blue)
+   Table odd rows:     #FFFFFF (white)
+   Error:              #CC0000 (red)
+   Error background:   #FDECEC (light red)
+   Footer:             #1B2A6B (navy)
+   Footer text:        #FFFFFF (white)
+   ============================================================
+   TYPOGRAPHY
+   Body:    1em Calibri, Tahoma, Arial
+   Headers: inherit the body font family
+   Nav:     inherit the body font family
+   Footer:  inherit the body font family
+   Forms:   inherit the body font size and family
+   ============================================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Calibri, Tahoma, Arial, sans-serif;
+  background-color: #F4F6F8;
+  color: #222222;
+}
+
+header {
+  padding: 1em 2em;
+  background-color: #1B2A6B;
+  color: #FFFFFF;
+}
+
+header h1 {
+  margin: 0 0 0.5em;
+  font-size: 1.6em;
+}
+
+nav a {
+  margin-right: 1.25em;
+  color: #FFFFFF;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: #9FD3D8;
+}
+
+main {
+  max-width: 1000px;
+  margin: 2em auto;
+  padding: 0 1em;
+}
+
+h1 {
+  color: #1B2A6B;
+}
+
+form {
+  max-width: 480px;
+  margin: 1.5em 0;
+  padding: 1.5em;
+  background-color: #FFFFFF;
   border: 1px solid #CCCCCC;
+  border-radius: 6px;
+}
+
+label {
+  display: block;
+  margin-bottom: 1em;
+  font-weight: bold;
+}
+
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.35em;
+  padding: 0.5em;
+  font: inherit;
+  border: 1px solid #CCCCCC;
+  border-radius: 4px;
+}
+
+button {
+  padding: 0.6em 1.25em;
+  color: #FFFFFF;
+  font: inherit;
+  font-weight: bold;
+  background-color: #006B7D;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #1B2A6B;
+}
+
+.error {
+  max-width: 480px;
+  margin: 0.75em 0;
+  padding: 0.6em 0.8em;
+  color: #CC0000;
+  background-color: #FDECEC;
+  border: 1px solid #CC0000;
+  border-left: 6px solid #CC0000;
+}
+
+table {
+  width: 100%;
+  margin: 1.5em 0;
+  background-color: #FFFFFF;
+  border-collapse: collapse;
+}
+
+th {
+  padding: 0.6em 0.8em;
+  color: #FFFFFF;
+  background-color: #1B2A6B;
+  text-align: left;
+}
+
+td {
+  padding: 0.55em 0.8em;
+  border: 1px solid #CCCCCC;
+}
+
+tr:nth-child(even) td {
+  background-color: #E8EEF4;
+}
+
+.overdue {
+  color: #CC0000;
+  font-weight: bold;
+}
+
+.priority-high {
+  color: #CC0000;
+  font-weight: bold;
+}
+
+.priority-medium {
+  color: #B36B00;
+  font-weight: bold;
+}
+
+.priority-low {
+  color: #006B7D;
+  font-weight: bold;
+}
+
+footer {
+  margin-top: 3em;
+  padding: 1.25em;
+  color: #FFFFFF;
+  background-color: #1B2A6B;
+  text-align: center;
+}
+
+footer p {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 1em;
+  }
+
+  nav a {
+    display: inline-block;
+    margin: 0.25em 0.75em 0.25em 0;
+  }
+
+  main {
+    margin: 1.25em auto;
+  }
 }
