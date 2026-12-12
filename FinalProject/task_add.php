@@ -1,27 +1,48 @@
 <?php
 
-declare(strict_types=1);
+//declare(strict_types=1);
 
 require_once __DIR__ . "/auth_check.php";
 require_once __DIR__ . "/config.php";
 
 class TaskException extends RuntimeException
 {
-    public function __construct(string $message, int $code = 0, ?Throwable $previous = null)
+    public function __construct($message, $code = 0, $previous = null)
     {
         parent::__construct($message, $code, $previous);
     }
 }
 
-$title = filter_input(INPUT_POST, "title", FILTER_SANITIZE_SPECIAL_CHARS) ?? "";
-$description = filter_input(INPUT_POST, "description", FILTER_UNSAFE_RAW) ?? "";
+$title = filter_input(INPUT_POST, "title", FILTER_SANITIZE_SPECIAL_CHARS);
+if ($title === null) {
+    $title = "";
+}
+
+$description = filter_input(INPUT_POST, "description", FILTER_UNSAFE_RAW);
+if ($description === null) {
+    $description = "";
+}
+
 $category_id = filter_input(INPUT_POST, "category_id", FILTER_VALIDATE_INT);
 if ($category_id === false || $category_id === null) {
     $category_id = null;
 }
-$priority = filter_input(INPUT_POST, "priority", FILTER_SANITIZE_SPECIAL_CHARS) ?? "medium";
-$status = filter_input(INPUT_POST, "status", FILTER_SANITIZE_SPECIAL_CHARS) ?? "pending";
-$due_date = filter_input(INPUT_POST, "due_date", FILTER_SANITIZE_SPECIAL_CHARS) ?? "";
+
+$priority = filter_input(INPUT_POST, "priority", FILTER_SANITIZE_SPECIAL_CHARS);
+if ($priority === null) {
+    $priority = "medium";
+}
+
+$status = filter_input(INPUT_POST, "status", FILTER_SANITIZE_SPECIAL_CHARS);
+if ($status === null) {
+    $status = "pending";
+}
+
+$due_date = filter_input(INPUT_POST, "due_date", FILTER_SANITIZE_SPECIAL_CHARS);
+if ($due_date === null) {
+    $due_date = "";
+}
+
 $errors = [];
 
 $categories = [];
@@ -99,22 +120,22 @@ if (filter_input(INPUT_SERVER, "REQUEST_METHOD") === "POST") {
 <main>
     <h1>Add Task</h1>
     <?php if ($categoryError !== "") : ?>
-    <p class="error"><?= htmlspecialchars($categoryError, ENT_QUOTES, 'UTF-8') ?></p>
+    <p class="error"><?php e($categoryError); ?></p>
     <?php endif; ?>
     <?php if (isset($errors["general"])) : ?>
-    <p class="error"><?= htmlspecialchars($errors["general"], ENT_QUOTES, 'UTF-8') ?></p>
+    <p class="error"><?php e($errors["general"]); ?></p>
     <?php endif; ?>
     <form method="post">
-        <label>Title: <input type="text" name="title" value="<?= htmlspecialchars(string: $title, flags: ENT_QUOTES, encoding: 'UTF-8') ?>"></label>
+        <label>Title: <input type="text" name="title" value="<?php e($title); ?>"></label>
         <?php if (isset($errors["title"])) : ?>
-        <p class="error"><?= htmlspecialchars($errors["title"], ENT_QUOTES, 'UTF-8') ?></p>
+        <p class="error"><?php e($errors["title"]); ?></p>
         <?php endif; ?>
-        <label>Description: <textarea name="description" rows="5"><?= htmlspecialchars($description, ENT_QUOTES, 'UTF-8') ?></textarea></label>
+        <label>Description: <textarea name="description" rows="5"><?php e($description); ?></textarea></label>
         <label>Category:
             <select name="category_id">
                 <option value="">None</option>
                 <?php foreach ($categories as $category) : ?>
-                <option value="<?= (int) $category["id"] ?>" <?= $category_id === (int) $category["id"] ? "selected" : "" ?>><?= htmlspecialchars($category["name"], ENT_QUOTES, 'UTF-8') ?></option>
+                <option value="<?= (int) $category["id"] ?>" <?= $category_id === (int) $category["id"] ? "selected" : "" ?>><?php e($category["name"]); ?></option>
                 <?php endforeach; ?>
             </select>
         </label>
@@ -126,7 +147,7 @@ if (filter_input(INPUT_SERVER, "REQUEST_METHOD") === "POST") {
             </select>
         </label>
         <?php if (isset($errors["priority"])) : ?>
-        <p class="error"><?= htmlspecialchars($errors["priority"], ENT_QUOTES, 'UTF-8') ?></p>
+        <p class="error"><?php e($errors["priority"]); ?></p>
         <?php endif; ?>
         <label>Status:
             <select name="status">
@@ -136,11 +157,11 @@ if (filter_input(INPUT_SERVER, "REQUEST_METHOD") === "POST") {
             </select>
         </label>
         <?php if (isset($errors["status"])) : ?>
-        <p class="error"><?= htmlspecialchars($errors["status"], ENT_QUOTES, 'UTF-8') ?></p>
+        <p class="error"><?php e($errors["status"]); ?></p>
         <?php endif; ?>
-        <label>Due Date: <input type="date" name="due_date" value="<?= htmlspecialchars($due_date, ENT_QUOTES, 'UTF-8') ?>"></label>
+        <label>Due Date: <input type="date" name="due_date" value="<?php e($due_date); ?>"></label>
         <?php if (isset($errors["due_date"])) : ?>
-        <p class="error"><?= htmlspecialchars($errors["due_date"], ENT_QUOTES, 'UTF-8') ?></p>
+        <p class="error"><?php e($errors["due_date"]); ?></p>
         <?php endif; ?>
         <button type="submit">Add Task</button>
     </form>

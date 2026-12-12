@@ -1,21 +1,30 @@
 <?php
 
-declare(strict_types=1);
+//declare(strict_types=1);
 
 require_once __DIR__ . "/auth_check.php";
 require_once __DIR__ . "/config.php";
 
-$status = filter_input(INPUT_GET, "status", FILTER_SANITIZE_SPECIAL_CHARS) ?? "";
+$status = filter_input(INPUT_GET, "status", FILTER_SANITIZE_SPECIAL_CHARS);
+if ($status === null) {
+    $status = "";
+}
 if (!in_array($status, ["pending", "in_progress", "done"], true)) {
     $status = "";
 }
 
-$priority = filter_input(INPUT_GET, "priority", FILTER_SANITIZE_SPECIAL_CHARS) ?? "";
+$priority = filter_input(INPUT_GET, "priority", FILTER_SANITIZE_SPECIAL_CHARS);
+if ($priority === null) {
+    $priority = "";
+}
 if (!in_array($priority, ["low", "medium", "high"], true)) {
     $priority = "";
 }
 
-$keyword = filter_input(INPUT_GET, "keyword", FILTER_SANITIZE_SPECIAL_CHARS) ?? "";
+$keyword = filter_input(INPUT_GET, "keyword", FILTER_SANITIZE_SPECIAL_CHARS);
+if ($keyword === null) {
+    $keyword = "";
+}
 if (strlen($keyword) > 100) {
     $keyword = "";
 }
@@ -47,7 +56,13 @@ try {
 }
 
 if ($keyword !== "") {
-    $tasks = array_filter($tasks, fn($task) => str_contains($task["title"], $keyword));
+    $filtered = [];
+    foreach ($tasks as $task) {
+        if (strpos($task["title"], $keyword) !== false) {
+            $filtered[] = $task;
+        }
+    }
+    $tasks = $filtered;
 }
 
 $now = new DateTime("now", new DateTimeZone("America/Chicago"));
@@ -55,11 +70,11 @@ $now = new DateTime("now", new DateTimeZone("America/Chicago"));
 <?php require_once __DIR__ . "/includes/header.php"; ?>
 <main>
     <h1>Dashboard</h1>
-    <p>Welcome, <?= htmlspecialchars($_SESSION["username"], ENT_QUOTES, 'UTF-8') ?>!</p>
+    <p>Welcome, <?php e($_SESSION["username"]); ?>!</p>
     <p>Tasks: <?= (int) count($tasks) ?></p>
 
     <?php if ($dbError !== "") : ?>
-    <p class="error"><?= htmlspecialchars($dbError, ENT_QUOTES, 'UTF-8') ?></p>
+    <p class="error"><?php e($dbError); ?></p>
     <?php endif; ?>
 
     <form method="get">
@@ -79,7 +94,7 @@ $now = new DateTime("now", new DateTimeZone("America/Chicago"));
                 <option value="high" <?= $priority === "high" ? "selected" : "" ?>>High</option>
             </select>
         </label>
-        <label>Keyword: <input type="text" name="keyword" value="<?= htmlspecialchars($keyword, ENT_QUOTES, 'UTF-8') ?>"></label>
+        <label>Keyword: <input type="text" name="keyword" value="<?php e($keyword); ?>"></label>
         <button type="submit">Filter</button>
     </form>
 
@@ -93,18 +108,32 @@ $now = new DateTime("now", new DateTimeZone("America/Chicago"));
         </tr>
         <?php foreach ($tasks as $task) : ?>
         <?php
-        $priority_class = match ($task["priority"]) {
-            "high" => "priority-high",
-            "medium" => "priority-medium",
-            "low" => "priority-low",
-            default => ""
-        };
-        $status_label = match ($task["status"]) {
-            "pending" => "Pending",
-            "in_progress" => "In Progress",
-            "done" => "Done",
-            default => $task["status"]
-        };
+        switch ($task["priority"]) {
+            case "high":
+                $priority_class = "priority-high";
+                break;
+            case "medium":
+                $priority_class = "priority-medium";
+                break;
+            case "low":
+                $priority_class = "priority-low";
+                break;
+            default:
+                $priority_class = "";
+        }
+        switch ($task["status"]) {
+            case "pending":
+                $status_label = "Pending";
+                break;
+            case "in_progress":
+                $status_label = "In Progress";
+                break;
+            case "done":
+                $status_label = "Done";
+                break;
+            default:
+                $status_label = $task["status"];
+        }
         $due_display = "";
         $overdue = false;
         if ($task["due_date"] !== null) {
@@ -115,10 +144,10 @@ $now = new DateTime("now", new DateTimeZone("America/Chicago"));
         }
         ?>
         <tr<?= $overdue ? ' class="overdue"' : '' ?>>
-            <td><?= htmlspecialchars($task["title"], ENT_QUOTES, 'UTF-8') ?></td>
-            <td class="<?= $priority_class ?>"><?= htmlspecialchars(ucfirst($task["priority"]), ENT_QUOTES, 'UTF-8') ?></td>
-            <td><?= htmlspecialchars($status_label, ENT_QUOTES, 'UTF-8') ?></td>
-            <td><?= htmlspecialchars($due_display, ENT_QUOTES, 'UTF-8') ?></td>
+            <td><?php e($task["title"]); ?></td>
+            <td class="<?php e($priority_class); ?>"><?php e(ucfirst($task["priority"])); ?></td>
+            <td><?php e($status_label); ?></td>
+            <td><?php e($due_display); ?></td>
             <td>
                 <a href="task_edit.php?id=<?= (int) $task["id"] ?>">Edit</a>
                 <a href="task_delete.php?id=<?= (int) $task["id"] ?>">Delete</a>

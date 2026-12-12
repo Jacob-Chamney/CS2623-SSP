@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+//declare(strict_types=1);
 
 require_once __DIR__ . "/auth_check.php";
 require_once __DIR__ . "/config.php";
@@ -30,11 +30,17 @@ if (!$task) {
 }
 
 $title = $task["title"];
-$description = $task["description"] ?? "";
+$description = $task["description"];
+if ($description === null) {
+    $description = "";
+}
 $category_id = $task["category_id"] !== null ? (int) $task["category_id"] : null;
 $priority = $task["priority"];
 $status = $task["status"];
-$due_date = $task["due_date"] ?? "";
+$due_date = $task["due_date"];
+if ($due_date === null) {
+    $due_date = "";
+}
 $errors = [];
 
 $categories = [];
@@ -53,15 +59,30 @@ try {
 }
 
 if (filter_input(INPUT_SERVER, "REQUEST_METHOD") === "POST") {
-    $title = filter_input(INPUT_POST, "title", FILTER_SANITIZE_SPECIAL_CHARS) ?? "";
-    $description = filter_input(INPUT_POST, "description", FILTER_UNSAFE_RAW) ?? "";
+    $title = filter_input(INPUT_POST, "title", FILTER_SANITIZE_SPECIAL_CHARS);
+    if ($title === null) {
+        $title = "";
+    }
+    $description = filter_input(INPUT_POST, "description", FILTER_UNSAFE_RAW);
+    if ($description === null) {
+        $description = "";
+    }
     $category_id = filter_input(INPUT_POST, "category_id", FILTER_VALIDATE_INT);
     if ($category_id === false || $category_id === null) {
         $category_id = null;
     }
-    $priority = filter_input(INPUT_POST, "priority", FILTER_SANITIZE_SPECIAL_CHARS) ?? "";
-    $status = filter_input(INPUT_POST, "status", FILTER_SANITIZE_SPECIAL_CHARS) ?? "";
-    $due_date = filter_input(INPUT_POST, "due_date", FILTER_SANITIZE_SPECIAL_CHARS) ?? "";
+    $priority = filter_input(INPUT_POST, "priority", FILTER_SANITIZE_SPECIAL_CHARS);
+    if ($priority === null) {
+        $priority = "";
+    }
+    $status = filter_input(INPUT_POST, "status", FILTER_SANITIZE_SPECIAL_CHARS);
+    if ($status === null) {
+        $status = "";
+    }
+    $due_date = filter_input(INPUT_POST, "due_date", FILTER_SANITIZE_SPECIAL_CHARS);
+    if ($due_date === null) {
+        $due_date = "";
+    }
 
     if (strlen($title) < 1 || strlen($title) > 200) {
         $errors["title"] = "Title must be 1–200 characters.";
@@ -104,10 +125,13 @@ if (filter_input(INPUT_SERVER, "REQUEST_METHOD") === "POST") {
                 "uid" => $_SESSION["user_id"]
             ]);
 
-            $count = $stmt?->rowCount() ?? 0;
+            $count = $stmt->rowCount();
 
             $saved = true;
-        } catch (PDOException | RuntimeException $e) {
+        } catch (PDOException $e) {
+            error_log("Task update failed: " . $e->getMessage());
+            $errors["general"] = "Could not update task. Please try again.";
+        } catch (RuntimeException $e) {
             error_log("Task update failed: " . $e->getMessage());
             $errors["general"] = "Could not update task. Please try again.";
         } finally {
@@ -125,22 +149,22 @@ if (filter_input(INPUT_SERVER, "REQUEST_METHOD") === "POST") {
 <main>
     <h1>Edit Task</h1>
     <?php if ($categoryError !== "") : ?>
-    <p class="error"><?= htmlspecialchars($categoryError, ENT_QUOTES, 'UTF-8') ?></p>
+    <p class="error"><?php e($categoryError); ?></p>
     <?php endif; ?>
     <?php if (isset($errors["general"])) : ?>
-    <p class="error"><?= htmlspecialchars($errors["general"], ENT_QUOTES, 'UTF-8') ?></p>
+    <p class="error"><?php e($errors["general"]); ?></p>
     <?php endif; ?>
     <form method="post" action="task_edit.php?id=<?= (int) $task_id ?>">
-        <label>Title: <input type="text" name="title" value="<?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?>"></label>
+        <label>Title: <input type="text" name="title" value="<?php e($title); ?>"></label>
         <?php if (isset($errors["title"])) : ?>
-        <p class="error"><?= htmlspecialchars($errors["title"], ENT_QUOTES, 'UTF-8') ?></p>
+        <p class="error"><?php e($errors["title"]); ?></p>
         <?php endif; ?>
-        <label>Description: <textarea name="description" rows="5"><?= htmlspecialchars($description, ENT_QUOTES, 'UTF-8') ?></textarea></label>
+        <label>Description: <textarea name="description" rows="5"><?php e($description); ?></textarea></label>
         <label>Category:
             <select name="category_id">
                 <option value="">None</option>
                 <?php foreach ($categories as $category) : ?>
-                <option value="<?= (int) $category["id"] ?>" <?= $category_id === (int) $category["id"] ? "selected" : "" ?>><?= htmlspecialchars($category["name"], ENT_QUOTES, 'UTF-8') ?></option>
+                <option value="<?= (int) $category["id"] ?>" <?= $category_id === (int) $category["id"] ? "selected" : "" ?>><?php e($category["name"]); ?></option>
                 <?php endforeach; ?>
             </select>
         </label>
@@ -152,7 +176,7 @@ if (filter_input(INPUT_SERVER, "REQUEST_METHOD") === "POST") {
             </select>
         </label>
         <?php if (isset($errors["priority"])) : ?>
-        <p class="error"><?= htmlspecialchars($errors["priority"], ENT_QUOTES, 'UTF-8') ?></p>
+        <p class="error"><?php e($errors["priority"]); ?></p>
         <?php endif; ?>
         <label>Status:
             <select name="status">
@@ -162,11 +186,11 @@ if (filter_input(INPUT_SERVER, "REQUEST_METHOD") === "POST") {
             </select>
         </label>
         <?php if (isset($errors["status"])) : ?>
-        <p class="error"><?= htmlspecialchars($errors["status"], ENT_QUOTES, 'UTF-8') ?></p>
+        <p class="error"><?php e($errors["status"]); ?></p>
         <?php endif; ?>
-        <label>Due Date: <input type="date" name="due_date" value="<?= htmlspecialchars($due_date, ENT_QUOTES, 'UTF-8') ?>"></label>
+        <label>Due Date: <input type="date" name="due_date" value="<?php e($due_date); ?>"></label>
         <?php if (isset($errors["due_date"])) : ?>
-        <p class="error"><?= htmlspecialchars($errors["due_date"], ENT_QUOTES, 'UTF-8') ?></p>
+        <p class="error"><?php e($errors["due_date"]); ?></p>
         <?php endif; ?>
         <button type="submit">Update Task</button>
     </form>
